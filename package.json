@@ -1,0 +1,33 @@
+{
+  "name": "x-account-profiler",
+  "version": "1.0.0",
+  "description": "Chrome extension to analyze X/Twitter profiles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt --browser firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build --browser firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip --browser firefox",
+    "prepare": "wxt prepare"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NiravJoshi33/x-account-profiler.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@wxt-dev/module-react": "^1.1.5",
+    "lucide-react": "^0.575.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "wxt": "^0.20.17"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}
