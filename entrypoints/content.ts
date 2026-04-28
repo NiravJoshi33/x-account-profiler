@@ -3,12 +3,15 @@ import { classifyProfile } from '~/utils/classify';
 import { detectDomain } from '~/utils/domain';
 import {
   scrollAndScrapeTweets,
+  scrapeAccountCreatedMonth,
   scrapeHandle,
   scrapeDisplayName,
   scrapeFollowerFollowing,
   scrapeIsVerified,
   scrapeBio,
   scrapeLocation,
+  scrapeTimelineTab,
+  scrapeTotalPostCount,
   scrapeWebsite,
 } from '~/utils/scraper';
 
@@ -26,15 +29,24 @@ export default defineContentScript({
         (async () => {
           try {
             const handle = scrapeHandle();
+            const timelineTab = scrapeTimelineTab();
             const displayName = scrapeDisplayName();
             const bio = scrapeBio();
             const location = scrapeLocation();
             const website = scrapeWebsite();
             const { followers, following } = scrapeFollowerFollowing();
             const isVerified = scrapeIsVerified();
+            const accountCreatedMonth = scrapeAccountCreatedMonth();
+            const totalPostCount = scrapeTotalPostCount(handle);
+            const scrapedAt = new Date().toISOString();
 
             // Scroll and scrape tweets incrementally (handles DOM virtualization)
-            const metrics = await scrollAndScrapeTweets();
+            const metrics = await scrollAndScrapeTweets({
+              followerCount: followers,
+              isVerified,
+              profileHandle: handle,
+              timelineTab,
+            });
 
             const engagementRate =
               followers > 0
@@ -58,10 +70,16 @@ export default defineContentScript({
               bio,
               location,
               website,
+              scrapedAt,
+              timelineTab: metrics.timelineTab,
               followerCount: followers,
+              followerCountAtScrape: followers,
               followingCount: following,
               isVerified,
+              accountCreatedMonth,
+              totalPostCount,
               tweetCount: metrics.tweetCount,
+              sampledTweetCount: metrics.sampledTweetCount,
               avgLikes: metrics.avgLikes,
               avgReplies: metrics.avgReplies,
               avgRetweets: metrics.avgRetweets,
@@ -75,9 +93,15 @@ export default defineContentScript({
 
             sendResponse({ success: true, data });
           } catch (err) {
+            const message =
+              err instanceof Error
+                ? err.stack
+                  ? `${err.message}\n${err.stack}`
+                  : err.message
+                : 'Unknown error';
             sendResponse({
               success: false,
-              error: err instanceof Error ? err.message : 'Unknown error',
+              error: message,
             });
           }
         })();

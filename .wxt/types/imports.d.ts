@@ -29,12 +29,15 @@ declare global {
   const getModel: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').getModel
   const injectScript: typeof import('wxt/utils/inject-script').injectScript
   const parseCountText: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/format').parseCountText
+  const scrapeAccountCreatedMonth: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeAccountCreatedMonth
   const scrapeBio: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeBio
   const scrapeDisplayName: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeDisplayName
   const scrapeFollowerFollowing: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeFollowerFollowing
   const scrapeHandle: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeHandle
   const scrapeIsVerified: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeIsVerified
   const scrapeLocation: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeLocation
+  const scrapeTimelineTab: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeTimelineTab
+  const scrapeTotalPostCount: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeTotalPostCount
   const scrapeWebsite: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeWebsite
   const scrollAndScrapeTweets: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrollAndScrapeTweets
   const setApiKey: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').setApiKey
@@ -79,7 +82,7 @@ declare global {
   export type { ScriptPublicPath, InjectScriptOptions } from 'wxt/utils/inject-script'
   import('wxt/utils/inject-script')
   // @ts-ignore
-  export type { TweetRecord, ScrollScrapeResult } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper'
+  export type { TimelineTab, TweetType, MediaType, TweetRecord, ScrollScrapeResult } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper'
   import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper')
   // @ts-ignore
   export type { Domain, DomainResult, ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/types'

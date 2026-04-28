@@ -1,4 +1,5 @@
 import type { TweetRecord } from './scraper';
+import type { TimelineTab } from './scraper';
 
 export type Domain = 'web3' | 'ai' | 'security' | 'other';
 
@@ -16,10 +17,16 @@ export interface ProfileData {
   bio: string;
   website: string;
   location: string;
+  scrapedAt: string;
+  timelineTab: TimelineTab;
   followerCount: number;
+  followerCountAtScrape: number;
   followingCount: number;
   isVerified: boolean;
+  accountCreatedMonth: string | null;
+  totalPostCount: number | null;
   tweetCount: number;
+  sampledTweetCount: number;
   avgLikes: number;
   avgReplies: number;
   avgRetweets: number;

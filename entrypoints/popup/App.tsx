@@ -22,14 +22,22 @@ const NON_PROFILE_PATHS = [
   'compose',
 ];
 
+const PROFILE_SUBPATHS = new Set(['with_replies', 'media']);
+
 function isProfilePage(url: string): boolean {
   try {
     const parsed = new URL(url);
     const isXDomain =
       parsed.hostname === 'x.com' || parsed.hostname === 'twitter.com';
     const parts = parsed.pathname.split('/').filter(Boolean);
+    const isRootProfile =
+      parts.length === 1 && !NON_PROFILE_PATHS.includes(parts[0]);
+    const isSupportedProfileTab =
+      parts.length === 2 &&
+      !NON_PROFILE_PATHS.includes(parts[0]) &&
+      PROFILE_SUBPATHS.has(parts[1]);
     return (
-      isXDomain && parts.length === 1 && !NON_PROFILE_PATHS.includes(parts[0])
+      isXDomain && (isRootProfile || isSupportedProfileTab)
     );
   } catch {
     return false;
