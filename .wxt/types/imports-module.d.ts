@@ -19,8 +19,9 @@ declare module '#imports' {
   export { useState, useCallback, useMemo, useEffect, useRef, useContext, useReducer } from 'react';
   export { fakeBrowser } from 'wxt/testing';
   export { classifyProfile } from '../utils/classify';
+  export { detectDomain } from '../utils/domain';
   export { parseCountText, formatCount } from '../utils/format';
   export { AVAILABLE_MODELS, DEFAULT_MODEL, analyzeProfile, getApiKey, setApiKey, getModel, setModel } from '../utils/openrouter';
-  export { scrollAndScrapeTweets, scrapeHandle, scrapeDisplayName, scrapeFollowerFollowing, scrapeIsVerified, ScrollScrapeResult } from '../utils/scraper';
-  export { ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '../utils/types';
+  export { scrollAndScrapeTweets, scrapeHandle, scrapeDisplayName, scrapeFollowerFollowing, scrapeIsVerified, scrapeBio, scrapeLocation, scrapeWebsite, ScrollScrapeResult } from '../utils/scraper';
+  export { Domain, DomainResult, ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '../utils/types';
 }

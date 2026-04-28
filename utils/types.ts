@@ -1,6 +1,19 @@
+export type Domain = 'web3' | 'ai' | 'security' | 'other';
+
+export interface DomainResult {
+  domain: Domain;
+  label: string;
+  icon: string;
+  color: string;
+  confidence: number;
+}
+
 export interface ProfileData {
   handle: string;
   displayName: string;
+  bio: string;
+  website: string;
+  location: string;
   followerCount: number;
   followingCount: number;
   isVerified: boolean;
@@ -13,6 +26,7 @@ export interface ProfileData {
   postingFrequency: string;
   tweetTexts: string[];
   classification: ClassificationResult;
+  domainResult: DomainResult;
 }
 
 export interface ClassificationResult {

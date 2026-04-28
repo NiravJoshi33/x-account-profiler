@@ -140,6 +140,22 @@ body {
   background: var(--accent-hover);
 }
 
+/* Bio */
+.bio {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Badge row */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 /* Badge */
 .badge {
   display: inline-flex;
@@ -348,4 +364,34 @@ body {
 .deep-dive-content::-webkit-scrollbar-thumb {
   background: #38444d;
   border-radius: 2px;
+}
+
+/* Tables */
+.deep-dive-content .dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 11.5px;
+}
+
+.deep-dive-content .dd-table th,
+.deep-dive-content .dd-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid #38444d;
+}
+
+.deep-dive-content .dd-table th {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.deep-dive-content .dd-table td {
+  color: var(--text-primary);
+}
+
+.deep-dive-content .dd-table tbody tr:last-child td {
+  border-bottom: none;
 }

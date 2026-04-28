@@ -1,11 +1,15 @@
 import type { ProfileData, ScrapeMessage, ScrapeResponse } from '~/utils/types';
 import { classifyProfile } from '~/utils/classify';
+import { detectDomain } from '~/utils/domain';
 import {
   scrollAndScrapeTweets,
   scrapeHandle,
   scrapeDisplayName,
   scrapeFollowerFollowing,
   scrapeIsVerified,
+  scrapeBio,
+  scrapeLocation,
+  scrapeWebsite,
 } from '~/utils/scraper';
 
 export default defineContentScript({
@@ -23,6 +27,9 @@ export default defineContentScript({
           try {
             const handle = scrapeHandle();
             const displayName = scrapeDisplayName();
+            const bio = scrapeBio();
+            const location = scrapeLocation();
+            const website = scrapeWebsite();
             const { followers, following } = scrapeFollowerFollowing();
             const isVerified = scrapeIsVerified();
 
@@ -42,9 +49,14 @@ export default defineContentScript({
               metrics.avgLikes,
             );
 
+            const domainResult = detectDomain(bio, metrics.tweetTexts);
+
             const data: ProfileData = {
               handle,
               displayName,
+              bio,
+              location,
+              website,
               followerCount: followers,
               followingCount: following,
               isVerified,
@@ -57,6 +69,7 @@ export default defineContentScript({
               postingFrequency: metrics.postingFrequency,
               tweetTexts: metrics.tweetTexts,
               classification,
+              domainResult,
             };
 
             sendResponse({ success: true, data });

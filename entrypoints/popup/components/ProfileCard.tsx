@@ -64,7 +64,11 @@ export default function ProfileCard({ data }: Props) {
             {copied ? 'Copied!' : 'Copy'}
           </button>
         </div>
-        <Badge classification={data.classification} />
+        {data.bio && <p className="bio">{data.bio}</p>}
+        <div className="badge-row">
+          <Badge kind="tier" classification={data.classification} />
+          <Badge kind="domain" domainResult={data.domainResult} />
+        </div>
       </div>
 
       <StatsGrid

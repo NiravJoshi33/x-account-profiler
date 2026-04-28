@@ -219,3 +219,23 @@ export function scrapeFollowerFollowing(): {
 export function scrapeIsVerified(): boolean {
   return document.querySelector('[data-testid="icon-verified"]') !== null;
 }
+
+export function scrapeBio(): string {
+  const el = document.querySelector('[data-testid="UserDescription"]');
+  return el?.textContent?.trim() ?? '';
+}
+
+export function scrapeLocation(): string {
+  const el = document.querySelector('[data-testid="UserLocation"]');
+  return el?.textContent?.trim() ?? '';
+}
+
+export function scrapeWebsite(): string {
+  const el = document.querySelector<HTMLAnchorElement>(
+    '[data-testid="UserUrl"]',
+  );
+  if (!el) return '';
+  // X shows a shortened display URL but keeps the full URL on the anchor.
+  const display = el.textContent?.trim() ?? '';
+  return display || el.href;
+}

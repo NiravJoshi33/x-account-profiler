@@ -17,16 +17,20 @@ declare global {
   const defineContentScript: typeof import('wxt/utils/define-content-script').defineContentScript
   const defineUnlistedScript: typeof import('wxt/utils/define-unlisted-script').defineUnlistedScript
   const defineWxtPlugin: typeof import('wxt/utils/define-wxt-plugin').defineWxtPlugin
+  const detectDomain: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/domain').detectDomain
   const fakeBrowser: typeof import('wxt/testing').fakeBrowser
   const formatCount: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/format').formatCount
   const getApiKey: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').getApiKey
   const getModel: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').getModel
   const injectScript: typeof import('wxt/utils/inject-script').injectScript
   const parseCountText: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/format').parseCountText
+  const scrapeBio: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeBio
   const scrapeDisplayName: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeDisplayName
   const scrapeFollowerFollowing: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeFollowerFollowing
   const scrapeHandle: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeHandle
   const scrapeIsVerified: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeIsVerified
+  const scrapeLocation: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeLocation
+  const scrapeWebsite: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrapeWebsite
   const scrollAndScrapeTweets: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper').scrollAndScrapeTweets
   const setApiKey: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').setApiKey
   const setModel: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').setModel
@@ -73,6 +77,6 @@ declare global {
   export type { ScrollScrapeResult } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper'
   import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper')
   // @ts-ignore
-  export type { ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/types'
+  export type { Domain, DomainResult, ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/types'
   import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/types')
 }

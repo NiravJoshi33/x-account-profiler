@@ -11,7 +11,10 @@ export const AVAILABLE_MODELS = [
 
 export const DEFAULT_MODEL = AVAILABLE_MODELS[0].id;
 
-const SYSTEM_PROMPT = `You are an expert social media analyst. Given a Twitter/X profile's metrics and recent tweets, produce a concise but insightful analysis. Structure your response with these sections using markdown headers:
+const SYSTEM_PROMPT = `You are an expert social media analyst. Given a Twitter/X profile's bio, metrics, and recent tweets, produce a concise but insightful analysis. Structure your response with these sections using markdown headers:
+
+## Domain
+Pick exactly ONE primary domain from: **Web3**, **AI**, **Security**, **Other**. Then in 1-2 sentences name a sub-niche (e.g. "DeFi infrastructure", "LLM agents / RAG", "offensive security / red team", "indie hacker") and give the strongest evidence (bio phrasing, recurring topics, projects mentioned). If signals are mixed, pick the dominant one and note the secondary.
 
 ## Content Strategy
 What types of content do they post? (threads, hot takes, memes, educational, promotional, personal, etc.)
@@ -39,16 +42,24 @@ function buildUserMessage(data: ProfileData): string {
     .map((t, i) => `${i + 1}. ${t}`)
     .join('\n');
 
+  const profileLines = [
+    `**@${data.handle}**`,
+    data.bio ? `- Bio: ${data.bio.replace(/\s+/g, ' ').trim()}` : null,
+    data.location ? `- Location: ${data.location}` : null,
+    data.website ? `- Website: ${data.website}` : null,
+    `- Followers: ${formatCount(data.followerCount)}`,
+    `- Following: ${formatCount(data.followingCount)}`,
+    `- Engagement Rate: ${data.engagementRate}%`,
+    `- Posting Frequency: ${data.postingFrequency}`,
+    `- Avg Likes: ${data.avgLikes} | Avg Replies: ${data.avgReplies} | Avg Retweets: ${data.avgRetweets} | Avg Views: ${formatCount(data.avgViews)}`,
+    `- Verified: ${data.isVerified ? 'Yes' : 'No'}`,
+    `- Tier: ${data.classification.label}`,
+    `- Heuristic Domain Tag: ${data.domainResult.label} (confidence ${data.domainResult.confidence}%)`,
+  ].filter(Boolean);
+
   return `Analyze this X/Twitter profile:
 
-**@${data.handle}**
-- Followers: ${formatCount(data.followerCount)}
-- Following: ${formatCount(data.followingCount)}
-- Engagement Rate: ${data.engagementRate}%
-- Posting Frequency: ${data.postingFrequency}
-- Avg Likes: ${data.avgLikes} | Avg Replies: ${data.avgReplies} | Avg Retweets: ${data.avgRetweets} | Avg Views: ${formatCount(data.avgViews)}
-- Verified: ${data.isVerified ? 'Yes' : 'No'}
-- Classification: ${data.classification.label}
+${profileLines.join('\n')}
 
 **Recent tweets (${data.tweetTexts.length} sampled):**
 ${tweets}`;
