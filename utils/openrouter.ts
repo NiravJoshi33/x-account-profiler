@@ -37,9 +37,10 @@ One paragraph: what is this account doing well, and what could someone learn fro
 Keep the analysis actionable and specific. Reference actual tweet content as examples. Be direct — no filler.`;
 
 function buildUserMessage(data: ProfileData): string {
-  const tweets = data.tweetTexts
+  const tweets = data.tweets
     .slice(0, 50)
-    .map((t, i) => `${i + 1}. ${t}`)
+    .map((t, i) => `${i + 1}. ${t.text}`)
+    .filter((line) => line.length > 3)
     .join('\n');
 
   const profileLines = [
@@ -61,7 +62,7 @@ function buildUserMessage(data: ProfileData): string {
 
 ${profileLines.join('\n')}
 
-**Recent tweets (${data.tweetTexts.length} sampled):**
+**Recent tweets (${data.tweets.length} sampled):**
 ${tweets}`;
 }
 

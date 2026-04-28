@@ -237,6 +237,35 @@ body {
   margin-top: 2px;
 }
 
+/* Export row */
+.export-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid #38444d;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.export-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: #1c3044;
+}
+
 /* Deep Dive button */
 .deep-dive-btn {
   display: flex;

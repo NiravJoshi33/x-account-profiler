@@ -49,7 +49,8 @@ export default defineContentScript({
               metrics.avgLikes,
             );
 
-            const domainResult = detectDomain(bio, metrics.tweetTexts);
+            const tweetTexts = metrics.tweets.map((t) => t.text).filter(Boolean);
+            const domainResult = detectDomain(bio, tweetTexts);
 
             const data: ProfileData = {
               handle,
@@ -67,7 +68,7 @@ export default defineContentScript({
               avgViews: metrics.avgViews,
               engagementRate: parseFloat(engagementRate.toFixed(2)),
               postingFrequency: metrics.postingFrequency,
-              tweetTexts: metrics.tweetTexts,
+              tweets: metrics.tweets,
               classification,
               domainResult,
             };

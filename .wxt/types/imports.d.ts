@@ -8,6 +8,8 @@ declare global {
   const MatchPattern: typeof import('wxt/utils/match-patterns').MatchPattern
   const analyzeProfile: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').analyzeProfile
   const browser: typeof import('wxt/browser').browser
+  const buildCsv: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/export').buildCsv
+  const buildJson: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/export').buildJson
   const classifyProfile: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/classify').classifyProfile
   const createIframeUi: typeof import('wxt/utils/content-script-ui/iframe').createIframeUi
   const createIntegratedUi: typeof import('wxt/utils/content-script-ui/integrated').createIntegratedUi
@@ -18,6 +20,9 @@ declare global {
   const defineUnlistedScript: typeof import('wxt/utils/define-unlisted-script').defineUnlistedScript
   const defineWxtPlugin: typeof import('wxt/utils/define-wxt-plugin').defineWxtPlugin
   const detectDomain: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/domain').detectDomain
+  const downloadFile: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/export').downloadFile
+  const exportCsv: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/export').exportCsv
+  const exportJson: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/export').exportJson
   const fakeBrowser: typeof import('wxt/testing').fakeBrowser
   const formatCount: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/format').formatCount
   const getApiKey: typeof import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/openrouter').getApiKey
@@ -74,7 +79,7 @@ declare global {
   export type { ScriptPublicPath, InjectScriptOptions } from 'wxt/utils/inject-script'
   import('wxt/utils/inject-script')
   // @ts-ignore
-  export type { ScrollScrapeResult } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper'
+  export type { TweetRecord, ScrollScrapeResult } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper'
   import('/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/scraper')
   // @ts-ignore
   export type { Domain, DomainResult, ProfileData, ClassificationResult, ScrapeMessage, ScrapeResponse } from '/Users/codecrunch/learning/personal-projects/x-account-profiler/utils/types'

@@ -1,3 +1,5 @@
+import type { TweetRecord } from './scraper';
+
 export type Domain = 'web3' | 'ai' | 'security' | 'other';
 
 export interface DomainResult {
@@ -24,7 +26,7 @@ export interface ProfileData {
   avgViews: number;
   engagementRate: number;
   postingFrequency: string;
-  tweetTexts: string[];
+  tweets: TweetRecord[];
   classification: ClassificationResult;
   domainResult: DomainResult;
 }
