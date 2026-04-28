@@ -4,13 +4,21 @@ const TARGET_TWEETS = 50;
 const SCROLL_INTERVAL_MS = 800;
 const MAX_SCROLL_ATTEMPTS = 15;
 
-interface TweetData {
+export interface TweetRecord {
+  id: string;
+  url: string;
   text: string;
   likes: number;
   replies: number;
   retweets: number;
   views: number;
-  timestamp: number | null;
+  timestampISO: string | null;
+  hasMedia: boolean;
+  hasLink: boolean;
+}
+
+interface InternalTweet extends TweetRecord {
+  timestampMs: number | null;
 }
 
 export interface ScrollScrapeResult {
@@ -20,14 +28,17 @@ export interface ScrollScrapeResult {
   avgViews: number;
   tweetCount: number;
   postingFrequency: string;
-  tweetTexts: string[];
+  tweets: TweetRecord[];
 }
 
-function getTweetId(tweet: Element): string | null {
+function getTweetIdAndUrl(
+  tweet: Element,
+): { id: string; url: string } | null {
   const link = tweet.querySelector<HTMLAnchorElement>('a[href*="/status/"]');
   if (!link) return null;
   const match = link.href.match(/\/status\/(\d+)/);
-  return match?.[1] ?? null;
+  if (!match) return null;
+  return { id: match[1], url: link.href };
 }
 
 function getMetricValue(tweetEl: Element, testId: string): number {
@@ -55,33 +66,52 @@ function isRepost(tweet: Element): boolean {
   return ctx?.textContent?.toLowerCase().includes('reposted') ?? false;
 }
 
-function scrapeTweetData(tweet: Element): TweetData {
+function hasMediaIn(tweet: Element): boolean {
+  return !!tweet.querySelector(
+    '[data-testid="tweetPhoto"], [data-testid="videoComponent"], video',
+  );
+}
+
+function hasLinkIn(tweet: Element): boolean {
+  return !!tweet.querySelector('a[href^="https://t.co/"]');
+}
+
+function scrapeTweetData(
+  tweet: Element,
+  id: string,
+  url: string,
+): InternalTweet {
   const timeEl = tweet.querySelector('time');
-  const dt = timeEl?.getAttribute('datetime');
+  const dt = timeEl?.getAttribute('datetime') ?? null;
   const textEl = tweet.querySelector('[data-testid="tweetText"]');
 
   return {
+    id,
+    url,
     text: textEl?.textContent?.trim() || '',
     likes: getMetricValue(tweet, 'like'),
     replies: getMetricValue(tweet, 'reply'),
     retweets: getMetricValue(tweet, 'retweet'),
     views: getViewCount(tweet),
-    timestamp: dt ? new Date(dt).getTime() : null,
+    timestampISO: dt,
+    timestampMs: dt ? new Date(dt).getTime() : null,
+    hasMedia: hasMediaIn(tweet),
+    hasLink: hasLinkIn(tweet),
   };
 }
 
-function scrapeVisibleTweets(seenIds: Set<string>): TweetData[] {
-  const results: TweetData[] = [];
+function scrapeVisibleTweets(seenIds: Set<string>): InternalTweet[] {
+  const results: InternalTweet[] = [];
   const tweets = document.querySelectorAll('[data-testid="tweet"]');
 
   for (const tweet of tweets) {
     if (isRepost(tweet)) continue;
 
-    const id = getTweetId(tweet);
-    if (!id || seenIds.has(id)) continue;
+    const idUrl = getTweetIdAndUrl(tweet);
+    if (!idUrl || seenIds.has(idUrl.id)) continue;
 
-    seenIds.add(id);
-    results.push(scrapeTweetData(tweet));
+    seenIds.add(idUrl.id);
+    results.push(scrapeTweetData(tweet, idUrl.id, idUrl.url));
   }
 
   return results;
@@ -113,7 +143,7 @@ function computePostingFrequency(timestamps: number[]): string {
  */
 export async function scrollAndScrapeTweets(): Promise<ScrollScrapeResult> {
   const seenIds = new Set<string>();
-  const allTweets: TweetData[] = [];
+  const allTweets: InternalTweet[] = [];
   let staleRounds = 0;
 
   // Scrape the initial batch before scrolling
@@ -147,7 +177,7 @@ export async function scrollAndScrapeTweets(): Promise<ScrollScrapeResult> {
       avgViews: 0,
       tweetCount: 0,
       postingFrequency: 'Insufficient data',
-      tweetTexts: [],
+      tweets: [],
     };
   }
 
@@ -162,10 +192,12 @@ export async function scrollAndScrapeTweets(): Promise<ScrollScrapeResult> {
     totalReplies += t.replies;
     totalRetweets += t.retweets;
     totalViews += t.views;
-    if (t.timestamp) timestamps.push(t.timestamp);
+    if (t.timestampMs) timestamps.push(t.timestampMs);
   }
 
   const count = allTweets.length;
+
+  const exported: TweetRecord[] = allTweets.map(({ timestampMs, ...rest }) => rest);
 
   return {
     avgLikes: Math.round(totalLikes / count),
@@ -174,7 +206,7 @@ export async function scrollAndScrapeTweets(): Promise<ScrollScrapeResult> {
     avgViews: Math.round(totalViews / count),
     tweetCount: count,
     postingFrequency: computePostingFrequency(timestamps),
-    tweetTexts: allTweets.map((t) => t.text).filter(Boolean),
+    tweets: exported,
   };
 }
 

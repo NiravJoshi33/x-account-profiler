@@ -1,7 +1,16 @@
 import { useState } from 'react';
-import { BadgeCheck, Copy, Check, BrainCircuit, Loader2 } from 'lucide-react';
+import {
+  BadgeCheck,
+  Copy,
+  Check,
+  BrainCircuit,
+  Loader2,
+  FileJson,
+  FileSpreadsheet,
+} from 'lucide-react';
 import type { ProfileData } from '~/utils/types';
 import { analyzeProfile, getApiKey, getModel } from '~/utils/openrouter';
+import { exportCsv, exportJson } from '~/utils/export';
 import Badge from './Badge';
 import StatsGrid from './StatsGrid';
 import MetricsGrid from './MetricsGrid';
@@ -85,6 +94,27 @@ export default function ProfileCard({ data }: Props) {
         avgViews={data.avgViews}
         tweetCount={data.tweetCount}
       />
+
+      {data.tweets.length > 0 && (
+        <div className="export-row">
+          <button
+            className="export-btn"
+            onClick={() => exportJson(data)}
+            title="Download profile + tweets as JSON"
+          >
+            <FileJson size={14} />
+            Export JSON
+          </button>
+          <button
+            className="export-btn"
+            onClick={() => exportCsv(data)}
+            title="Download tweets as CSV"
+          >
+            <FileSpreadsheet size={14} />
+            Export CSV
+          </button>
+        </div>
+      )}
 
       {deepDive.kind === 'idle' && (
         <button className="deep-dive-btn" onClick={handleDeepDive}>
